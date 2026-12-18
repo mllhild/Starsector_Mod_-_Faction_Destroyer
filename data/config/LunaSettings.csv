@@ -1,5 +1,5 @@
 fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
-fd_infoText,Info,Text,"Faction and colony changes are applied once, when a NEW game is started. Changing them later does not affect an existing save (except ""Max colonies in sector"", which is checked on every load).",,,,,
+fd_infoText,Info,Text,"Faction and colony changes are applied when a NEW game is started. Changing them later does not affect an existing save, except ""Max colonies in sector"", the colony cap interval and the pirate / Luddic Path revival options.",,,,,
 ,,,,,,,,
 # Vanilla factions. Field ids must not change or players lose their saved choices.,,,,,,,,
 fd_vanillaHeader,Vanilla Factions,Header,Vanilla Factions,,,,,Vanilla
@@ -22,13 +22,37 @@ modFactionsToIndependent,Become Independent,String,,,Comma separated faction ids
 ,,,,,,,,
 fd_removalHeader,Removal,Header,How colonies are removed,,,,,General
 removalMode,Removed colonies,Radio,leave ruins,"leave ruins, delete planet or station","leave ruins: planets stay and can be colonized again (like a decivilized colony). delete planet or station: the object is removed from the map entirely (behaviour of version 1.0).",,,General
-hideDestroyedFactions,Hide destroyed factions,Boolean,true,,Hides destroyed factions from the intel tab's faction list.,,,General
+hideDestroyedFactions,Hide destroyed factions,Boolean,true,,Hides destroyed factions from the intel tab's faction list. Pirates and the Luddic Path stay visible while they can still revive.,,,General
+removeClutter,Remove leftover objects,Boolean,true,,"Removes stations and other objects owned by a destroyed faction that were not part of a colony. Moons, jump points and gates that orbited a deleted planet get a new orbit.",,,General
+removeObjectives,Also remove relays and buoys,Boolean,false,,"Also removes comm relays, nav buoys and sensor arrays owned by destroyed factions (otherwise they become neutral and can be captured).",,,General
+endStartingCommission,End starting commission,Boolean,true,,"Ends any commission the player starts the game with. Commissions with destroyed factions are always ended, together with their bounties and contacts.",,,General
+,,,,,,,,
+fd_setupHeader,Setup Passes,Header,Setup Passes,,,,,Setup
+setupPassEconomyLoad,Pass 1: before the first months,Boolean,true,,"Runs the faction and colony changes right after the economy is created, so the starting economy, patrols and trade fleets are generated without the removed colonies.",,,Setup
+setupPassGameLoad,Pass 2: finished sector,Boolean,true,,"Runs the same changes again on the finished sector, to catch colonies that other mods add late. If pass 1 is off, this pass always runs.",,,Setup
+,,,,,,,,
+fd_revivalHeader,Pirate and Luddic Path Revival,Header,Pirate and Luddic Path Revival,,,,,Revival
+baseRevival,Enable revival,Boolean,true,,"Pirates keep spawning bases while the independents (unless you are a close friend of theirs) or a pirate-friendly faction exist; the Luddic Path while a Luddic faction exists. When none are left, their base spawning is set to zero.",,,Revival
+basesSpawnedPerEvent,Bases spawned per event,Int,2,,"Bases spawned when a supporting faction is destroyed or an independent colony is lost (at most 3 per month).",0,5,Revival
+baseLimitIncreasePerEvent,Base limit increase per event,Int,1,,"How much the min/max number of pirate or Pather bases grows per event.",0,3,Revival
+baseLimitIncreaseMax,Max base limit increase,Int,5,,Upper bound for the total increase.,0,20,Revival
+pirateAdjacentFactions,Extra pirate-friendly factions,String,,,"Comma separated faction ids that also keep the pirates alive. Factions that are favorable towards the pirates at game start are found automatically.",,,Revival
+luddicFactions,Extra Luddic factions,String,,,"Comma separated faction ids that also keep the Luddic Path alive. The Church, the Knights and factions with ""ludd"" in their id are found automatically.",,,Revival
+,,,,,,,,
+fd_storyHeader,Story,Header,Story,,,,,Story
+storyMode,Questlines,Radio,auto,"auto, skip all, keep all","auto: a questline is marked completed when one of its factions was destroyed or handed over. skip all: every vanilla questline is marked completed. keep all: nothing changes.",,,Story
+gateAccess,Gate access when Galatia is skipped,Radio,found device event,"at game start, found device event","How the player gets the Janus Device when the Galatia Academy questline is skipped: in the cargo hold at game start, or found by your salvage crew 30 to 90 days in.",,,Story
+,,,,,,,,
+fd_techHeader,Faction Tech,Header,Faction Tech,,,,,Tech
+lockModTech,Lock mod tech to its factions,Boolean,false,,"At game start, removes each mod's ships, weapons, fighters and hullmods from the blueprints of factions from other mods, so they only appear in their own faction's fleets and markets.",,,Tech
+shareVanillaTech,Share vanilla tech,Boolean,true,,"Vanilla ships, weapons and hullmods stay available to every faction. Turn off to also keep vanilla tech away from mod factions.",,,Tech
 ,,,,,,,,
 fd_colonyHeader,Colony Limits,Header,Colony Limits,,,,,ColonySettings
 colonySizeMax,Max colony size,Int,8,,"Colonies larger than this are shrunk to this size (mainly for old mods with oversized colonies).",3,10,ColonySettings
 colonySizeMin,Min colony size,Int,0,,"Colonies smaller than this are removed, so the game starts with fewer small colonies. This may break mods.",0,10,ColonySettings
 colonyCountMax,Max colonies per faction,Int,15,,"Removes the smallest colonies of a faction above this number. Pirates and independents are exempt.",1,50,ColonySettings
-colonyCountAllMax,Max colonies in sector,Int,-1,,"Maximum number of NPC colonies in the whole sector, removing the smallest first. Checked on every load. -1 disables it.",-1,200,ColonySettings
+colonyCountAllMax,Max colonies in sector,Int,-1,,"Maximum number of NPC colonies in the whole sector, removing the smallest first. Applied at game start and then every ""Colony cap interval"" days, with a notification for each lost colony. -1 disables it.",-1,200,ColonySettings
+colonyCapIntervalDays,Colony cap interval (days),Int,182,,How often the sector-wide colony limit is checked during a game. 182 days is about half a year.,30,730,ColonySettings
 ,,,,,,,,
 fd_debugHeader,Debug,Header,Debug,,,,,Debug
 logAccessibility,Log accessibility,Boolean,false,,"On every load, writes each colony's accessibility modifiers to starsector.log (search for FD-ACCESS). Use it to find out where an accessibility penalty comes from.",,,Debug

@@ -21,8 +21,9 @@ import java.util.List;
  *   <li><b>Ruins</b> (default): planets stay in the system as uncolonized worlds with ruins, exactly like a
  *   colony that decivilized in vanilla. Stand-alone stations are deleted, since an empty station has no use.</li>
  *   <li><b>Delete</b>: the planet or station entity is removed from the map completely
- *   (the behaviour of the original 1.0.0 version).</li>
+ *   (the behaviour of the original 1.0.0 version). Anything orbiting it is cleaned up by {@link ClutterCleaner}.</li>
  * </ul>
+
  */
 public final class MarketRemover {
 
@@ -78,7 +79,10 @@ public final class MarketRemover {
         for (SectorEntityToken entity : entities) {
             entity.setMarket(null);
             LocationAPI location = entity.getContainingLocation();
-            if (location != null) location.removeEntity(entity);
+            if (location == null) continue;
+            // Moons, jump points and gates that orbited the deleted object get a new orbit; junk is removed.
+            ClutterCleaner.fixOrbitsAround(entity);
+            location.removeEntity(entity);
         }
         market.getConnectedEntities().clear();
         log.info("Faction Destroyer: deleted " + name + " and " + entities.size() + " entities");

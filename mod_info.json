@@ -3,7 +3,7 @@
   "name": "Faction Destroyer",
   "author": "mllhild",
   "utility": false,
-  "version": { "major": "1", "minor": "1", "patch": "0" },
+  "version": { "major": "1", "minor": "2", "patch": "0" },
   "description": "Remove, weaken or merge factions (vanilla and modded) at the start of a new game, and cap the number and size of NPC colonies to keep large modlists playable. Configure everything in the LunaLib settings menu (F2) before starting a new game.",
   "gameVersion": "0.98.5a-RC8",
   "jars": [ "jars/FactionDestroyer.jar" ],

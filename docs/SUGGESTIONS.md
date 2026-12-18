@@ -4,6 +4,28 @@ Notes written while cleaning up the mod for 0.98.5a. Everything marked "checked"
 0.98.5a-RC8 API source (the community API docs build). Everything else is a suggestion and has not been
 tested in game.
 
+## Status (version 1.2.0, issue #2)
+
+- **Implemented:** base spawners and pirate / Luddic Path revival (1.1), colony cap every half year with
+  notifications (1.2), two setup passes (1.3), system clutter (1.5), quests and story content (2.1), commissions,
+  bounties and contacts (2.2), faction tech rework (2.6).
+- **Rejected:** lowering colony size instead of removing colonies (1.4); Nexerelin "random sector" support (1.6) is
+  postponed.
+- **Still open from this list:** 2.3 (automatic faction list in the menu), 2.4 / 2.5 (fleet conversion and
+  inherited diplomacy options), section 3 (accessibility, waiting on an `FD-ACCESS` log), section 4.
+
+**New notes from implementing 1.2.0**
+- Skipping a questline does not hand out its rewards (Executor, Kinetic Blasters, etc. from the Diktat line). Only
+  what the rest of the game depends on is granted: Transverse Jump, Gravitic Scan, gate access, and a lead to the
+  Onslaught Mk.I. Nexerelin's quest skip goes further (it moves Galatia NPCs and gives rewards); worth looking at if
+  players ask for it.
+- The questline memory flags come from the vanilla mission code and Nexerelin's quest skip data. Vanilla can rename
+  them in a patch, so re-check them after game updates.
+- The tech lock decides which mod "owns" a faction from the mod that supplies most of its known hulls. Mods that
+  replace vanilla specs may show up as owners of vanilla items; check the log lines `lost N foreign blueprints`.
+- The player-fleet refit validator is rewritten to use factions' known blueprints but is still not registered,
+  because the refit screen keeps its own copy of the ship while open (see the comment in `RefitTabListener`).
+
 ---
 
 ## 1. Lag: crowded sector, too many colonies and fleets
