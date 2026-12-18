@@ -1,33 +1,34 @@
 fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
+fd_infoText,Info,Text,"Faction and colony changes are applied once, when a NEW game is started. Changing them later does not affect an existing save (except ""Max colonies in sector"", which is checked on every load).",,,,,
 ,,,,,,,,
+# Vanilla factions. Field ids must not change or players lose their saved choices.,,,,,,,,
+fd_vanillaHeader,Vanilla Factions,Header,Vanilla Factions,,,,,Vanilla
+pirates,Pirates,Radio,nothing,"destroy, decimate, become Independent, nothing","What happens to this faction. Destroying the pirates removes Kanta and her quests.",,,Vanilla
+independent,Independents,Radio,nothing,"destroy, decimate, become Pirate, nothing","What happens to this faction. Many mods rely on independents existing, so take care.",,,Vanilla
+hegemony,Hegemony,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing","What happens to this faction. Destroying it breaks the gate unlock quest.",,,Vanilla
+tritachyon,Tri-Tachyon,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing","What happens to this faction. Destroying it breaks the gate unlock quest.",,,Vanilla
+sindrian_diktat,Sindrian Diktat,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing","What happens to this faction. Destroying it breaks the gate unlock quest.",,,Vanilla
+lions_guard,Lion's Guard,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing",What happens to this faction.,,,Vanilla
+knights_of_ludd,Knights of Ludd,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing",What happens to this faction.,,,Vanilla
+luddic_church,Luddic Church,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing",What happens to this faction.,,,Vanilla
+luddic_path,Luddic Path,Radio,nothing,"destroy, decimate, become Pirate, become Independent, nothing","What happens to this faction. Destroying it breaks the gate unlock quest.",,,Vanilla
+persean_league,Persean League,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing","What happens to this faction. Destroying it breaks the gate unlock quest.",,,Vanilla
 ,,,,,,,,
+fd_modHeader,Mod Factions,Header,Mod Factions,,,,,ModFactions
+modFactionsToDestroy,Destroy,String,,,"Comma separated faction ids, e.g. ""diableavionics, blackrock_driveyards"". Ids are listed in each mod's data/world/factions/factions.csv.",,,ModFactions
+modFactionsToDecimate,Decimate,String,,,Comma separated faction ids.,,,ModFactions
+modFactionsToPirate,Become Pirate,String,,,Comma separated faction ids. Their colonies and fleets are handed to the pirates.,,,ModFactions
+modFactionsToIndependent,Become Independent,String,,,Comma separated faction ids. Their colonies and fleets are handed to the independents.,,,ModFactions
 ,,,,,,,,
+fd_removalHeader,Removal,Header,How colonies are removed,,,,,General
+removalMode,Removed colonies,Radio,leave ruins,"leave ruins, delete planet or station","leave ruins: planets stay and can be colonized again (like a decivilized colony). delete planet or station: the object is removed from the map entirely (behaviour of version 1.0).",,,General
+hideDestroyedFactions,Hide destroyed factions,Boolean,true,,Hides destroyed factions from the intel tab's faction list.,,,General
 ,,,,,,,,
+fd_colonyHeader,Colony Limits,Header,Colony Limits,,,,,ColonySettings
+colonySizeMax,Max colony size,Int,8,,"Colonies larger than this are shrunk to this size (mainly for old mods with oversized colonies).",3,10,ColonySettings
+colonySizeMin,Min colony size,Int,0,,"Colonies smaller than this are removed, so the game starts with fewer small colonies. This may break mods.",0,10,ColonySettings
+colonyCountMax,Max colonies per faction,Int,15,,"Removes the smallest colonies of a faction above this number. Pirates and independents are exempt.",1,50,ColonySettings
+colonyCountAllMax,Max colonies in sector,Int,-1,,"Maximum number of NPC colonies in the whole sector, removing the smallest first. Checked on every load. -1 disables it.",-1,200,ColonySettings
 ,,,,,,,,
-,,,,,,,,
-,,,,,,,,
-,,,,,,,,
-# Vanilla Factions,,,,,,,,
-pirates,pirates,Radio,nothing,"destroy, decimate, become Independent, nothing","select destiny of faction (if you select destroy, then Kanta will be gone)",,,Vanilla
-independent,independent,Radio,nothing,"destroy, decimate, become Pirate, nothing","select destiny of faction (some mods rely on them, so take care)",,,Vanilla
-hegemony,hegemony,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing",select destiny of faction (breaks gate unlock quest),,,Vanilla
-tritachyon,tritachyon,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing",select destiny of faction (breaks gate unlock quest),,,Vanilla
-sindrian_diktat,sindrian_diktat,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing",select destiny of faction (breaks gate unlock quest),,,Vanilla
-lions_guard,lions_guard,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing",select destiny of faction,,,Vanilla
-knights_of_ludd,knights_of_ludd,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing",select destiny of faction,,,Vanilla
-luddic_church,luddic_church,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing",select destiny of faction,,,Vanilla
-luddic_path,luddic_path,Radio,nothing,"destroy, decimate, become Pirate, become Independent, nothing",select destiny of faction (breaks gate unlock quest),,,Vanilla
-persean_league,persean_league,Radio,destroy,"destroy, decimate, become Pirate, become Independent, nothing",select destiny of faction (breaks gate unlock quest),,,Vanilla
-,,,,,,,,
-# Mod Factions,,,,,,,,
-#modFactionsToDestroy,modFactionsToDestroy,String,,,comma separted faction ids found in data\world\factions\factions.csv,,,ModFactions
-#modFactionsToDecimate,modFactionsToDecimate,String,,,comma separted faction ids found in data\world\factions\factions.csv,,,ModFactions
-#modFactionsToIndependent,modFactionsToIndependent,String,,,comma separted faction ids found in data\world\factions\factions.csv,,,ModFactions
-#modFactionsToPirate,modFactionsToPirate,String,,,comma separted faction ids found in data\world\factions\factions.csv,,,ModFactions
-,,,,,,,,
-# Colony Settings,,,,,,,,
-colonySizeMax,colonySizeMax,Int,8,,"If colony is larger than max, resizes it to max. (mainly for old mods that have oversized colonies)",3,10,ColonySettings
-colonySizeMin,colonySizeMin,Int,0,,Removes colonies below this size (so the game starts with less small colonies. This may break mods),0,10,ColonySettings
-colonyCountMax,colonyCountMax,Int,15,,Removes colonies of a faction if above the value,1,50,ColonySettings
-colonyCountAllMax,colonyCountAllMax,Int,-1,,Maximum number of colonies permitted in the game(set to -1 to disable)(will cull smallest first)(is called on load),-1,200,ColonySettings
-,,,,,,,,
+fd_debugHeader,Debug,Header,Debug,,,,,Debug
+logAccessibility,Log accessibility,Boolean,false,,"On every load, writes each colony's accessibility modifiers to starsector.log (search for FD-ACCESS). Use it to find out where an accessibility penalty comes from.",,,Debug
