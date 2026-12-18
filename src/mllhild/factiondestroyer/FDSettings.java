@@ -87,4 +87,40 @@ public final class FDSettings {
     public static int getColonyCountMaxPerFaction() { return getInt("colonyCountMax", 50); }
     public static int getColonyCountMaxTotal() { return getInt("colonyCountAllMax", -1); }
     public static boolean isAccessibilityLogEnabled() { return getBoolean("logAccessibility", false); }
+
+    // ===== Setup passes =====
+    public static boolean isEconomyLoadPassEnabled() { return getBoolean("setupPassEconomyLoad", true); }
+    public static boolean isGameLoadPassEnabled() { return getBoolean("setupPassGameLoad", true); }
+
+    // ===== Colony cap =====
+    public static float getColonyCapIntervalDays() { return getInt("colonyCapIntervalDays", 182); }
+
+    // ===== Clutter =====
+    public static boolean isClutterRemovalEnabled() { return getBoolean("removeClutter", true); }
+    public static boolean isObjectiveRemovalEnabled() { return getBoolean("removeObjectives", false); }
+
+    // ===== Pirate / Luddic Path revival =====
+    public static boolean isBaseRevivalEnabled() { return getBoolean("baseRevival", true); }
+    public static int getBasesSpawnedPerEvent() { return getInt("basesSpawnedPerEvent", 2); }
+    public static int getBaseLimitIncreasePerEvent() { return getInt("baseLimitIncreasePerEvent", 1); }
+    public static int getBaseLimitIncreaseMax() { return getInt("baseLimitIncreaseMax", 5); }
+    public static List<String> getExtraLuddicFactions() { return getIdList("luddicFactions"); }
+    public static List<String> getExtraPirateAdjacentFactions() { return getIdList("pirateAdjacentFactions"); }
+
+    // ===== Story =====
+    public static final String STORY_AUTO = "auto";
+    public static final String STORY_SKIP = "skip all";
+    public static final String STORY_KEEP = "keep all";
+    public static String getStoryMode() { return getString("storyMode", STORY_AUTO); }
+
+    public static final String GATES_START = "at game start";
+    public static final String GATES_EVENT = "found device event";
+    public static String getGateAccessMode() { return getString("gateAccess", GATES_EVENT); }
+
+    // ===== Player ties =====
+    public static boolean isEndStartingCommission() { return getBoolean("endStartingCommission", true); }
+
+    // ===== Tech restriction =====
+    public static boolean isBlueprintLockEnabled() { return getBoolean("lockModTech", false); }
+    public static boolean isVanillaTechShared() { return getBoolean("shareVanillaTech", true); }
 }

@@ -54,10 +54,22 @@ public final class ColonyLimits {
         }
     }
 
-    /** At most {@code maxCount} NPC colonies in the whole sector. Values below 1 disable the limit. */
-    public static void applyTotalLimit(int maxCount, boolean deleteEntities) {
+    /**
+     * At most {@code maxCount} NPC colonies in the whole sector. Values below 1 disable the limit.
+     * With {@code notify}, each removal is announced with an in-universe reason.
+     */
+    public static void applyTotalLimit(int maxCount, boolean deleteEntities, boolean notify) {
         if (maxCount < 1) return;
-        removeSmallest(MarketRemover.getModifiableMarkets(), maxCount, deleteEntities);
+        List<MarketAPI> markets = MarketRemover.getModifiableMarkets();
+        int toRemove = markets.size() - maxCount;
+        if (toRemove <= 0) return;
+        markets.sort(LEAST_VALUABLE_FIRST);
+        for (int i = 0; i < toRemove; i++) {
+            MarketAPI market = markets.get(i);
+            String reason = notify ? ColonyCapNotices.reasonFor(market) : null;
+            MarketRemover.remove(market, deleteEntities);
+            if (notify) ColonyCapNotices.notify(market, reason);
+        }
     }
 
     private static void removeSmallest(List<MarketAPI> markets, int keep, boolean deleteEntities) {

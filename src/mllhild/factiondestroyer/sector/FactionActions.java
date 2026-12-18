@@ -10,6 +10,7 @@ import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import mllhild.factiondestroyer.FDSettings;
+import mllhild.factiondestroyer.FDState;
 import org.apache.log4j.Logger;
 
 import java.util.ArrayList;
@@ -41,7 +42,10 @@ public final class FactionActions {
                 destroy(factionId, deleteEntities, hideDestroyed);
                 break;
             case FDSettings.ACTION_DECIMATE:
+                // Decimating twice (once per setup pass) would shrink colonies twice.
+                if (FDState.getList(FDState.DECIMATED).contains(factionId)) break;
                 decimate(factionId);
+                FDState.addToList(FDState.DECIMATED, factionId);
                 break;
             case FDSettings.ACTION_BECOME_PIRATE:
                 transfer(factionId, Factions.PIRATES);
@@ -56,6 +60,7 @@ public final class FactionActions {
 
     /** Removes all fleets and markets of a faction. Leftover entities (relays, buoys, ...) become neutral. */
     public static void destroy(String factionId, boolean deleteEntities, boolean hide) {
+        FDState.addToList(FDState.DESTROYED, factionId);
         for (CampaignFleetAPI fleet : getFleets(factionId)) {
             fleet.despawn();
         }
@@ -63,6 +68,9 @@ public final class FactionActions {
             if (factionId.equals(market.getFactionId())) {
                 MarketRemover.remove(market, deleteEntities);
             }
+        }
+        if (FDSettings.isClutterRemovalEnabled()) {
+            ClutterCleaner.removeFactionClutter(factionId, FDSettings.isObjectiveRemovalEnabled());
         }
         setEntityFaction(factionId, Factions.NEUTRAL);
 
@@ -105,6 +113,7 @@ public final class FactionActions {
      * Relationships are NOT copied: the receiving faction keeps its own diplomacy.
      */
     public static void transfer(String fromFactionId, String toFactionId) {
+        FDState.addToList(FDState.TRANSFERRED, fromFactionId);
         for (CampaignFleetAPI fleet : getFleets(fromFactionId)) {
             fleet.setFaction(toFactionId, true);
         }
